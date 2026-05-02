@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Katharina Feng — Personal Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/json" id="speaker-notes">
+[
+  "Good day. I'm Katharina Feng — an HR and Admin professional with over 22 years of experience across Singapore, Southeast Asia and Europe. I'm a people person at heart. What drives me is trust, communication, and making every environment I work in run a little better.",
+  "I'm Katharina — a people-first professional who genuinely loves working with humans. With 22 years spanning PA, Office Management and HR Business Partnering across Singapore, SEA and Europe, I bring warmth, care and real expertise to every role I take on.",
+  "My core strength is sitting at the intersection of two disciplines — operational excellence and people strategy. A decade-plus on each side of the desk means I understand both worlds deeply.",
+  "My career spans six roles over 22 years, each building on the last — from admin executive to PA to CTO, then senior EA roles, and most recently office manager and HR business partner.",
+  "The numbers tell part of the story. Twenty-two years. Three countries. Fifty staff supported. But the consistent thread is trust — leaders have always felt comfortable placing sensitive matters in my hands.",
+  "Language is more than communication for me — it's how I build trust across cultures. Working daily in English and Mandarin, with German certification, I've navigated Chinese, Austrian and American business environments with confidence.",
+  "Two things define my practice right now. Counselling — studying it because understanding how people think makes me a better HR partner. And AI tools — I use Claude, ChatGPT, Copilot and others daily to do more, better.",
+  "I'm open to meaningful opportunities in HR, Admin, Executive Support and cross-cultural people operations. If what you've seen resonates, I would love to have a conversation. Thank you."
+]
+</script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; background: #000; }
+
+/* ── TOKENS (exact match to design system) ─────────────── */
+:root {
+  --navy:          #1B2B5A;
+  --navy-dark:     #121D3E;
+  --cream:         #F8F3E8;
+  --cream-light:   #FBF8F1;
+  --cream-dark:    #EFE8D5;
+  --gold:          #C9A256;
+  --gold-light:    #E8CC8A;
+  --gold-subtle:   rgba(201,162,86,0.12);
+  --navy-subtle:   rgba(27,43,90,0.08);
+  --white:         #FFFFFF;
+  --text-dark:     #1A1A2E;
+  --text-mid:      #4A4A6A;
+  --text-light:    #8A8AA8;
+  --shadow:        0 2px 20px rgba(27,43,90,0.08);
+  --shadow-lg:     0 8px 40px rgba(27,43,90,0.12);
+}
+
+section { width: 100%; height: 100%; overflow: hidden; position: relative; }
+
+/* ── EYEBROW — exactly matches design system ────────────── */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.eyebrow-line { width: 36px; height: 2px; background: var(--gold); border-radius: 2px; flex-shrink: 0; }
+.eyebrow-text { font-size: 24px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+
+/* ── HEADINGS ───────────────────────────────────────────── */
+.h1 { font-size: 80px; font-weight: 800; color: var(--navy); line-height: 1.0; letter-spacing: -0.025em; }
+.h1 em { font-style: normal; color: var(--gold); }
+.h2 { font-size: 52px; font-weight: 800; color: var(--navy); line-height: 1.1; letter-spacing: -0.02em; }
+.h2-white { font-size: 52px; font-weight: 800; color: var(--white); line-height: 1.1; letter-spacing: -0.02em; }
+
+/* ── SHARED COMPONENTS ──────────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 22px; border-radius: 999px;
+  border: 1.5px solid rgba(201,162,86,0.4);
+  color: var(--gold); font-size: 26px; font-weight: 500;
+}
+.cert-badge {
+  font-size: 24px; font-weight: 600; padding: 8px 20px;
+  border-radius: 999px; background: var(--navy-subtle); color: var(--navy);
+}
+.skill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+.gold-dot { position: absolute; border-radius: 50%; background: var(--gold); pointer-events: none; }
+
+/* ═══════════════════════════════════════════════════════════
+   SLIDE 1 — COVER
+   Layout: left content + right full-bleed photo (like hero)
+═══════════════════════════════════════════════════════════ */
+#s1 { background: var(--cream-light); display: flex; }
+
+.s1-bg { display: none; }
+
+.s1-left {
+  flex: 0 0 52%; z-index: 2; position: relative;
+  padding: 48px 80px 72px 120px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+
+.s1-name { font-size: 80px; font-weight: 800; color: var(--navy); line-height: 1.0; letter-spacing: -0.03em; margin-bottom: 12px; }
+
+.s1-tagline { font-size: 30px; font-weight: 400; color: var(--text-mid); line-height: 1.55; max-width: 580px; margin-bottom: 36px; }
+
+.s1-badges { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+
+.s1-stats {
+  display: flex; gap: 48px;
+  padding-top: 24px; border-top: 1.5px solid var(--cream-dark);
+}
+.s1-stat-num { font-size: 40px; font-weight: 800; color: var(--navy); line-height: 1; }
+.s1-stat-lbl { font-size: 24px; font-weight: 500; color: var(--text-light); margin-top: 4px; }
+
+/* right photo column */
+.s1-right { flex: 0 0 48%; position: relative; overflow: hidden; }
+.s1-photo { width: 100%; height: 100%; object-fit: cover; object-position: 70% top; display: block; }
+
+/* navy card — mirrors hero-card */
+.s1-card {
+  position: absolute; left: -24px; bottom: 72px;
+  background: var(--navy-dark); border-radius: 20px;
+  padding: 32px 28px; width: 260px;
+  box-shadow: 0 12px 48px rgba(13,22,48,0.55);
+}
+.s1-card-icon {
+  width: 44px; height: 44px; background: rgba(201,162,86,0.15);
+  border-radius: 12px; display: flex; align-items: center;
+  justify-content: center; margin-bottom: 16px;
+}
+.s1-card-lines { font-size: 26px; font-weight: 700; color: var(--white); line-height: 1.5; margin-bottom: 16px; }
+.s1-card-rule { width: 28px; height: 2px; background: var(--gold); margin-bottom: 16px; }
+.s1-card-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+.s1-card-item-text { font-size: 22px; color: rgba(255,255,255,0.7); font-weight: 500; line-height: 1.35; }
+
+/* ═══════════════════════════════════════════════════════════
+   SLIDE 2 — ABOUT ME
+   Layout: left photo (4/5 ratio) + right content (like #about)
+═══════════════════════════════════════════════════════════ */
+#s2 { background: var(--white); display: flex; }
+
+.s2-left {
+  flex: 0 0 42%; position: relative; overflow: hidden;
+  display: flex; align-items: stretch;
+}
+.s2-photo {
+  width: 100%; height: 100%; object-fit: cover;
+  object-position: center top; filter: grayscale(8%); display: block;
+}
+.s2-gold-accent {
+  position: absolute; top: -16px; right: -16px;
+  width: 80px; height: 80px;
+  background: var(--gold-subtle); border-radius: 20px; z-index: 2;
+}
+
+.s2-right {
+  flex: 1; padding: 80px 100px 80px 72px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.s2-body { font-size: 28px; line-height: 1.75; color: var(--text-mid); margin-bottom: 16px; max-width: 680px; }
+.s2-quote {
+  margin: 24px 0 24px;
+  padding: 20px 24px;
+  border-left: 3px solid var(--gold);
+  background: var(--cream); border-radius: 0 10px 10px 0;
+}
+.s2-quote p { font-size: 28px; font-style: italic; color: var(--navy); font-weight: 500; line-height: 1.55; }
+.s2-certs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+/* ═══════════════════════════════════════════════════════════
+   SLIDE 3 — EXPERTISE
+   Layout: cream bg, two white skill cards + future-ready bar
+═══════════════════════════════════════════════════════════ */
+#s3 { background: var(--cream); display: flex; flex-direction: column; padding: 72px 120px 60px; }
+
+.s3-header { margin-bottom: 40px; }
+.s3-cols { display: flex; gap: 32px; flex: 1; }
+
+.s3-card {
+  flex: 1; background: var(--white); border-radius: 20px;
+  padding: 40px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+}
+.s3-card-header {
+  display: flex; align-items: center; gap: 18px;
+  margin-bottom: 24px; padding-bottom: 20px;
+  border-bottom: 1.5px solid var(--cream-dark);
+}
+.s3-card-icon {
+  width: 52px; height: 52px; background: var(--gold-subtle);
+  border-radius: 14px; display: flex; align-items: center;
+  justify-content: center; flex-shrink: 0;
+}
+.s3-card-title { font-size: 28px; font-weight: 700; color: var(--navy); }
+
+.skill-list { list-style: none; flex: 1; }
+.skill-list li {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 27px; color: var(--text-mid); font-weight: 500;
+  padding: 10px 0; border-bottom: 1px solid var(--cream-dark);
+}
+.skill-list li:last-child { border-bottom: none; }
+
+.s3-future {
+  margin-top: 28px; background: var(--navy-dark); border-radius: 16px;
+  padding: 22px 32px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+}
+.s3-future-label { font-size: 22px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+.s3-future-badges { display: flex; gap: 10px; flex-wrap: wrap; }
+.s3-future-badge {
+  font-size: 24px; font-weight: 600; padding: 7px 18px;
+  border-radius: 999px; border: 1px solid rgba(201,162,86,0.35);
+  color: var(--gold-light);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SLIDE 4 — CAREER TIMELINE
+   Layout: white bg, centred timeline (like #experience)
+═══════════════════════════════════════════════════════════ */
+#s4 { background: var(--white); display: flex; flex-direction: column; padding: 64px 120px 60px; }
+.s4-header { margin-bottom: 40px; text-align: center; }
+.s4-header .h2 { font-size: 48px; }
+
+.s4-timeline {
+  flex: 1; max-width: 1100px; margin: 0 auto; width: 100%;
+  position: relative; padding-left: 52px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.s4-timeline::before {
+  content: ''; position: absolute;
+  left: 18px; top: 8px; bottom: 8px; width: 2px;
+  background: linear-gradient(to bottom, var(--navy) 0%, var(--gold) 100%);
+  border-radius: 2px;
+}
+.s4-item { display: flex; align-items: flex-start; gap: 44px; position: relative; }
+.tl-dot {
+  position: absolute; left: -44px; top: 6px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--gold); border: 3px solid var(--white);
+  box-shadow: 0 0 0 2px var(--gold); flex-shrink: 0;
+}
+.tl-dot.current { background: var(--navy); box-shadow: 0 0 0 2px var(--navy); }
+.tl-period { font-size: 24px; font-weight: 700; letter-spacing: 0.06em; color: var(--gold); text-transform: uppercase; min-width: 210px; padding-top: 2px; }
+.tl-role { font-size: 28px; font-weight: 700; color: var(--navy); line-height: 1.2; }
+.tl-company { font-size: 24px; font-weight: 500; color: var(--text-light); margin-top: 4px; }
+
+/* ═══════════════════════════════════════════════════════════
+   SLIDE 5 — IMPACT
+   Layout: navy bg, 3-col stat cards (like #impact)
+═══════════════════════════════════════════════════════════ */
+#s5 { background: var(--navy); display: flex; flex-direction: column; padding: 80px 120px; position: relative; overflow: hidden; }
+.s5-photo-bg {
+  display: none;
+}
+.s5-content { position: relative; z-index: 1; display: flex; flex-direction: column; height: 100%; }
+.s5-header { margin-bottom: 52px; }
+.s5-header .eyebrow-text { color: var(--gold); }
+.s5-header .eyebrow-line { background: var(--gold); }
+
+.s5-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; margin-bottom: 40px; }
+.s5-stat {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(201,162,86,0.2);
+  border-radius: 20px; padding: 44px 36px; text-align: center;
+}
+.s5-stat-num { font-size: 88px; font-weight: 800; color: var(--gold); line-height: 1; letter-spacing: -0.04em; }
+.s5-stat-unit { font-size: 44px; }
+.s5-stat-label { font-size: 24px; font-weight: 600; color: rgba(255,255,255,0.6); margin-top: 10px; letter-spacing: 0.06em; text-transform: uppercase; }
+.s5-stat-desc { font-size: 24px; color: rgba(255,255,255,0.35); margin-top: 6px; }
+
+.s5-kws { display: flex; flex-wrap: wrap; gap: 12px; }
+.s5-kw { font-size: 26px; font-weight: 500; padding: 10px 22px; border-radius: 10px; background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.09); }
+
+/* ═══════════════════════════════════════════════════════════
+   SLIDE 6 — LANGUAGES & CULTURE
+   Layout: cream bg, left content + right white card
+═══════════════════════════════════════════════════════════ */
+#s6 { background: var(--cream); display: flex; padding: 80px 120px; gap: 80px; }
+.s6-left { flex: 0 0 50%; display: flex; flex-direction: column; justify-content: center; }
+.s6-langs { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0; }
+.s6-lang { padding: 12px 28px; border-radius: 999px; background: var(--navy); color: var(--gold-light); font-size: 28px; font-weight: 600; }
+.s6-quote { padding: 20px 24px; border-left: 3px solid var(--gold); background: var(--white); border-radius: 0 10px 10px 0; box-shadow: var(--shadow); margin-top: 28px; }
+.s6-quote p { font-size: 28px; font-style: italic; color: var(--navy); font-weight: 500; line-height: 1.55; }
+
+.s6-right { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.s6-card { background: var(--white); border-radius: 20px; padding: 44px; box-shadow: var(--shadow); }
+.s6-card-title { font-size: 26px; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1.5px solid var(--cream-dark); }
+.s6-list { list-style: none; }
+.s6-list li { display: flex; align-items: center; gap: 14px; font-size: 28px; color: var(--text-mid); font-weight: 500; padding: 11px 0; border-bottom: 1px solid var(--cream-dark); }
+.s6-list li:last-child { border-bottom: none; }
+
+/* ═══════════════════════════════════════════════════════════
+   SLIDE 7 — HUMAN SIDE + AI
+   Layout: cream-dark bg, two halves (like #counselling)
+═══════════════════════════════════════════════════════════ */
+#s7 { background: var(--cream-dark); display: flex; }
+
+.s7-half { flex: 1; padding: 72px 80px; display: flex; flex-direction: column; justify-content: center; position: relative; }
+.s7-half.left { background: var(--cream-dark); }
+.s7-half.right { background: var(--navy-dark); }
+.s7-half.left::after {
+  content: ''; position: absolute; right: 0; top: 8%; bottom: 8%;
+  width: 2px; background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+}
+
+.s7-body { font-size: 27px; line-height: 1.7; color: var(--text-mid); margin-bottom: 20px; }
+
+.s7-ai-label { font-size: 24px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+.s7-ai-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+.s7-ai-tool {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--white); border-radius: 10px; padding: 10px 16px;
+  box-shadow: 0 2px 12px rgba(27,43,90,0.07);
+}
+.s7-ai-name { font-size: 26px; font-weight: 700; color: var(--navy); }
+.s7-ai-use { font-size: 22px; color: var(--text-light); }
+
+.s7-visual { background: rgba(255,255,255,0.05); border: 1px solid rgba(201,162,86,0.15); border-radius: 20px; padding: 36px 32px; }
+.s7-quote-text { font-size: 28px; font-style: italic; font-weight: 600; color: var(--white); line-height: 1.55; margin-bottom: 24px; }
+.s7-quote-text span { color: var(--gold); }
+.s7-sig { display: flex; align-items: center; gap: 14px; }
+.s7-sig-photo { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: center top; }
+.s7-sig-name { font-size: 26px; font-weight: 700; color: var(--white); }
+.s7-sig-title { font-size: 22px; color: rgba(255,255,255,0.5); }
+
+.s7-studying { margin-top: 24px; display: inline-flex; flex-direction: column; gap: 4px; background: var(--white); border-radius: 12px; padding: 18px 24px; box-shadow: var(--shadow); max-width: 380px; }
+.s7-studying-label { font-size: 22px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-light); }
+.s7-studying-val { font-size: 28px; font-weight: 700; color: var(--navy); }
+
+/* ═══════════════════════════════════════════════════════════
+   SLIDE 8 — CONTACT
+   Layout: two-col, matches #contact section
+═══════════════════════════════════════════════════════════ */
+#s8 { background: var(--white); display: flex; padding: 80px 120px; gap: 80px; }
+
+.s8-left { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.s8-body { font-size: 27px; line-height: 1.7; color: var(--text-mid); margin-bottom: 36px; max-width: 580px; }
+.s8-links { display: flex; flex-direction: column; gap: 16px; }
+.s8-link {
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 22px; background: var(--cream); border-radius: 14px;
+  transition: transform 0.2s;
+}
+.s8-link-icon { width: 44px; height: 44px; background: var(--navy-subtle); border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.s8-link-icon svg { color: var(--navy); }
+.s8-link-label { font-size: 22px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-light); margin-bottom: 3px; }
+.s8-link-val { font-size: 28px; font-weight: 600; color: var(--navy); }
+
+.s8-right { flex: 0 0 46%; display: flex; flex-direction: column; justify-content: center; background: var(--cream); border-radius: 24px; padding: 48px; }
+.s8-right h3 { font-size: 32px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+.s8-open { font-size: 24px; color: var(--text-light); margin-bottom: 32px; line-height: 1.5; }
+.s8-roles { display: flex; flex-direction: column; gap: 12px; }
+.s8-role-item { display: flex; align-items: center; gap: 14px; font-size: 26px; color: var(--text-mid); font-weight: 500; padding: 12px 0; border-bottom: 1px solid var(--cream-dark); }
+.s8-role-item:last-child { border-bottom: none; }
+.s8-role-icon { width: 36px; height: 36px; background: var(--gold-subtle); border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.s8-role-icon svg { color: var(--gold); }
+</style>
+</head>
+<body>
+<script src="deck-stage.js"></script>
+
+<deck-stage width="1920" height="1080">
+
+<!-- ═══ SLIDE 1 — COVER ═══ -->
+<section id="s1" data-label="01 Cover">
+  <div class="s1-bg"></div>
+
+  <div class="s1-left">
+    <div class="eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Admin &amp; HR Manager · Singapore</span>
+    </div>
+    <div class="s1-name">Katharina Feng</div>
+    <div class="s1-tagline" style="color: rgb(201, 162, 86)">A natural bridge between <strong style="color:var(--navy);font-weight:700;">people,</strong><br>cultures &amp; leadership.</div></diviv>
+    <div class="s1-badges">
+      <div class="badge">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        22+ Years
+      </div>
+      <div class="badge">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Multilingual
+      </div>
+      <div class="badge">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        People-First
+      </div>
+      <div class="badge">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        AI-Ready
+      </div>
+      <div class="badge">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Start-up
+      </div>
+    </div>
+    <div class="s1-stats">
+      <div>
+        <div class="s1-stat-num">22</div>
+        <div class="s1-stat-lbl">Years Experience</div>
+      </div>
+      <div>
+        <div class="s1-stat-num">3</div>
+        <div class="s1-stat-lbl">Countries</div>
+      </div>
+      <div>
+        <div class="s1-stat-num">50+</div>
+        <div class="s1-stat-lbl">Staff Supported</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="s1-right">
+    <img class="s1-photo" src="assets/kath-profile-pic.jpeg" alt="Katharina Feng">
+    <div class="s1-card">
+      <div class="s1-card-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A256" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a15 15 0 0 1 0 20M2 12h20"/></svg>
+      </div>
+      <div class="s1-card-lines">People-Centric<br>Global Mindset</div>
+      <div class="s1-card-rule"></div>
+      <div class="s1-card-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A256" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        <span class="s1-card-item-text">Bridging people &amp; cultures</span>
+      </div>
+      <div class="s1-card-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A256" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span class="s1-card-item-text">Calm support for busy workplace</span>
+      </div>
+      <div class="s1-card-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A256" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        <span class="s1-card-item-text">Organised, proactive &amp; future-ready</span>
+      </div>
+    </div>
+    <div class="gold-dot" style="top:130px;right:48px;width:16px;height:16px;opacity:0.65;"></div>
+    <div class="gold-dot" style="top:188px;right:26px;width:9px;height:9px;background:rgba(27,43,90,0.5);"></div>
+    <div class="gold-dot" style="bottom:200px;right:64px;width:11px;height:11px;opacity:0.45;"></div>
+  </div>
+</section>
+
+<!-- ═══ SLIDE 2 — ABOUT ME ═══ -->
+<section id="s2" data-label="02 About Me">
+  <div class="s2-left">
+    <img class="s2-photo" src="assets/kath-about.jpeg" alt="Katharina Feng">
+    <div class="s2-gold-accent"></div>
+    <div class="gold-dot" style="bottom:24px;left:-12px;width:20px;height:20px;z-index:3;"></div>
+    <div class="gold-dot" style="top:32px;left:-26px;width:11px;height:11px;background:rgba(27,43,90,0.4);z-index:3;"></div>
+  </div>
+  <div class="s2-right">
+    <div class="eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">About Me</span>
+    </div>
+    <div class="h2" style="margin-bottom:24px;">People person. Problem-solver.<br>Proactive by nature.</div>
+    <p class="s2-body">I'm Katharina — a people-first professional who genuinely loves working with humans. Whether streamlining office operations, navigating complex HR scenarios, or helping a new hire settle in, I bring warmth and a can-do attitude to everything I do. </p>
+    <p class="s2-body" style="margin-bottom:0;">With 22 years spanning Executive PA, Office Management and HR Business Partnering across Singapore, China and SEA, I have a practical understanding of both business operations and people management — and I genuinely care about doing things well and supporting the people around me.</p>
+    <div class="s2-quote">
+      <p>"Behind every smooth operation is trust, care and good communication."</p>
+    </div>
+    <div class="s2-certs">
+      <span class="cert-badge">MSc Human Resources</span>
+      <span class="cert-badge">Certified HRBP</span>
+      <span class="cert-badge">ICSA Graduate</span>
+      <span class="cert-badge">English, Chinese, German and French</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SLIDE 3 — EXPERTISE ═══ -->
+<section id="s3" data-label="03 Expertise">
+  <div class="s3-header">
+    <div class="eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Expertise</span>
+    </div>
+    <div class="h2">Two disciplines. One integrated approach.</div>
+  </div>
+  <div class="s3-cols">
+    <div class="s3-card">
+      <div class="s3-card-header">
+        <div class="s3-card-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A256" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="s3-card-title">Admin &amp; Operations</div>
+      </div>
+      <ul class="skill-list">
+        <li><span class="skill-dot"></span>Executive PA &amp; C-suite Support</li>
+        <li><span class="skill-dot"></span>Office &amp; Facilities Management</li>
+        <li><span class="skill-dot"></span>Vendor &amp; Budget Management</li>
+        <li><span class="skill-dot"></span>Process improvement &amp; SOPs</li>
+        <li><span class="skill-dot"></span>Event Management</li>
+        <li><span class="skill-dot"></span>Corporate Secretarial (ICSA)</li>
+      </ul>
+    </div>
+    <div class="s3-card">
+      <div class="s3-card-header">
+        <div class="s3-card-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A256" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="s3-card-title">HR &amp; People</div>
+      </div>
+      <ul class="skill-list">
+        <li><span class="skill-dot"></span>Full-cycle HR Management (SG/MY/PH/TH/VN/CN/US)</li>
+        <li><span class="skill-dot"></span>Compensation &amp; Benefits Review</li>
+        <li><span class="skill-dot"></span>Onboarding &amp; Employee Relations</li>
+        <li><span class="skill-dot"></span>HR Policy &amp; Annual Strategy</li>
+        <li><span class="skill-dot"></span>Salary Benchmarking</li>
+        <li><span class="skill-dot"></span>SEA &amp; European compliance</li>
+      </ul>
+    </div>
+  </div>
+  <div class="s3-future">
+    <div class="s3-future-label">Future-Ready</div>
+    <div class="s3-future-badges">
+      <span class="s3-future-badge">AI Tools</span>
+      <span class="s3-future-badge">Counselling Knowledge</span>
+      <span class="s3-future-badge">Cross-Cultural Expertise</span>
+      <span class="s3-future-badge">Data Analysis &amp; Power BI</span>
+      <span class="s3-future-badge">Multilingual Communication</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SLIDE 4 — CAREER ═══ -->
+<section id="s4" data-label="04 Career" style="display:flex;flex-direction:row;">
+  <div style="flex:0 0 34%;position:relative;overflow:hidden;">
+    <img src="assets/kath-about.jpeg" alt="Katharina Feng" style="width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(8%);">
+    <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(18,29,62,0.18) 0%,rgba(18,29,62,0.55) 100%);"></div>
+    <div style="position:absolute;bottom:56px;left:44px;right:24px;">
+      <div style="font-size:22px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Career Snapshot</div>
+      <div style="font-size:32px;font-weight:800;color:#fff;line-height:1.3;">22+ years.<br>6 roles.<br>3 countries.</div>
+    </div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;padding:64px 80px 60px;overflow:hidden;">
+  <div class="s4-header">
+    <div class="eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Career</span>
+    </div>
+    <div class="h2">Where I've been. What I've built.</div>
+  </div>
+  <div class="s4-timeline">
+    <div class="s4-item">
+      <div class="tl-dot current"></div>
+      <div class="tl-period">2022 – Present</div>
+      <div>
+        <div class="tl-role">Office Manager &amp; HR Business Partner</div>
+        <div class="tl-company">Farlight Pte Ltd · Singapore</div>
+      </div>
+    </div>
+    <div class="s4-item">
+      <div class="tl-dot"></div>
+      <div class="tl-period">2017 – 2022</div>
+      <div>
+        <div class="tl-role">Asst. Office Manager / HR Business Partner</div>
+        <div class="tl-company">RATEC Asia / Teambuild Construction Group · Singapore</div>
+      </div>
+    </div>
+    <div class="s4-item">
+      <div class="tl-dot"></div>
+      <div class="tl-period">2017</div>
+      <div>
+        <div class="tl-role">Asst. Admin Manager &amp; PA to MD &amp; CEO</div>
+        <div class="tl-company">Bright Ruby Resources Pte Ltd · Singapore</div>
+      </div>
+    </div>
+    <div class="s4-item">
+      <div class="tl-dot"></div>
+      <div class="tl-period">2013 – 2017</div>
+      <div>
+        <div class="tl-role">PA to Managing Executive Director</div>
+        <div class="tl-company">Semperit Investments Asia Pte Ltd · Singapore</div>
+      </div>
+    </div>
+    <div class="s4-item">
+      <div class="tl-dot"></div>
+      <div class="tl-period">2008 – 2013</div>
+      <div>
+        <div class="tl-role">PA to Chief Technology Officer</div>
+        <div class="tl-company">TPK Touch Solutions Inc. · China</div>
+      </div>
+    </div>
+    <div class="s4-item">
+      <div class="tl-dot"></div>
+      <div class="tl-period">2008</div>
+      <div>
+        <div class="tl-role">Admin Executive</div>
+        <div class="tl-company">Jackson Industries (Asia) · Singapore</div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ═══ SLIDE 5 — IMPACT ═══ -->
+<section id="s5" data-label="05 Impact">
+  <div class="s5-photo-bg"></div>
+  <div class="s5-content">
+    <div class="s5-header">
+      <div class="eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Impact</span>
+      </div>
+      <div class="h2-white">Numbers that tell a story.</div>
+    </div>
+    <div class="s5-stats">
+      <div class="s5-stat">
+        <div class="s5-stat-num">22<span class="s5-stat-unit">+</span></div>
+        <div class="s5-stat-label">Years Experience</div>
+        <div class="s5-stat-desc">Across Singapore, SEA &amp; Europe</div>
+      </div>
+      <div class="s5-stat">
+        <div class="s5-stat-num">3</div>
+        <div class="s5-stat-label">Countries</div>
+        <div class="s5-stat-desc">Singapore · Germany · China</div>
+      </div>
+      <div class="s5-stat">
+        <div class="s5-stat-num">50<span class="s5-stat-unit">+</span></div>
+        <div class="s5-stat-label">Staff Supported</div>
+        <div class="s5-stat-desc">Across multinational teams in SEA</div>
+      </div>
+    </div>
+    <div class="s5-kws">
+      <div class="s5-kw">Multinational Environments</div>
+      <div class="s5-kw">Senior Leadership Support</div>
+      <div class="s5-kw">SEA HR Exposure</div>
+      <div class="s5-kw">Multilingual Communication</div>
+      <div class="s5-kw">Cross-Cultural Coordination</div>
+      <div class="s5-kw">AI-Enabled Productivity</div>
+      <div class="s5-kw">People-Centred Support</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SLIDE 6 — LANGUAGES ═══ -->
+<section id="s6" data-label="06 Languages & Culture" style="position:relative;overflow:hidden;">
+  <div style="position:absolute;right:0;bottom:0;width:22%;height:55%;z-index:1;overflow:hidden;border-radius:20px 0 0 0;box-shadow:-4px -4px 32px rgba(27,43,90,0.12);">
+    <img src="assets/kath-2.png" alt="Katharina Feng" style="width:100%;height:100%;object-fit:cover;object-position:center top;">
+    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(248,243,232,0.18) 0%,transparent 60%);"></div>
+  </div>
+  <div class="s6-left" style="position:relative;z-index:2;">
+    <div class="eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Languages &amp; Culture</span>
+    </div>
+    <div class="h2">Across people, cultures<br>&amp; leadership styles.</div>
+    <div class="s6-langs">
+      <div class="s6-lang">English</div>
+      <div class="s6-lang">Mandarin Chinese</div>
+      <div class="s6-lang">German</div>
+      <div class="s6-lang">French</div>
+    </div>
+    <div class="s6-quote">
+      <p>"My strength is helping people understand one another — across languages, expectations and working styles."</p>
+    </div>
+  </div>
+  <div class="s6-right" style="position:relative;z-index:3;">
+    <div class="s6-card" style="position:relative;z-index:3;">
+      <div class="s6-card-title">Cross-Cultural Skills</div>
+      <ul class="s6-list">
+        <li><span class="skill-dot"></span>Senior Leader Coordination</li>
+        <li><span class="skill-dot"></span>Multicultural Team Support</li>
+        <li><span class="skill-dot"></span>Multicultural Awareness</li>
+        <li><span class="skill-dot"></span>Active Listening Across Communication Styles</li>
+        <li><span class="skill-dot"></span>Singapore / Chinese / European / US Business Environments</li>
+        <li><span class="skill-dot"></span>Stakeholder Communication &amp; Cultural Sensitivity</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SLIDE 7 — HUMAN SIDE + AI ═══ -->
+<section id="s7" data-label="07 Human Side & AI">
+  <div class="s7-half left">
+    <div class="eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Counselling &amp; Learning</span>
+    </div>
+    <div class="h2" style="font-size:44px;margin-bottom:18px;">Empathy as a<br>professional skill.</div>
+    <p class="s7-body">I believe understanding people deeply makes me a better HR professional. That's why I'm currently studying counselling — 
+to bring genuine empathy and psychological structure to every conversation, every policy, every hire.</p>
+    <p class="s7-body">Knowing how people think and what they need isn't a soft skill. 
+It's a strategic advantage.</p>
+    <div class="s7-ai-label">My AI Toolkit</div>
+    <div class="s7-ai-tools">
+      <div class="s7-ai-tool"><div><div class="s7-ai-name">Claude</div><div class="s7-ai-use">Reports, policies</div></div></div>
+      <div class="s7-ai-tool"><div><div class="s7-ai-name">ChatGPT</div><div class="s7-ai-use">Comms, translation</div></div></div>
+      <div class="s7-ai-tool"><div><div class="s7-ai-name">Copilot</div><div class="s7-ai-use">Office 365</div></div></div>
+      <div class="s7-ai-tool"><div><div class="s7-ai-name">Power BI</div><div class="s7-ai-use">HR dashboards</div></div></div>
+    </div>
+    <div class="s7-studying">
+      <div class="s7-studying-label">Currently Studying</div>
+      <div class="s7-studying-val">Bachelor in Counselling</div>
+    </div>
+  </div>
+  <div class="s7-half right">
+    <div class="eyebrow" style="margin-bottom:20px;">
+      <div class="eyebrow-line" style="background:var(--gold);"></div>
+      <span class="eyebrow-text" style="color:var(--gold);">Approach &amp; Values</span>
+    </div>
+    <div class="s7-visual">
+      <div class="s7-quote-text">"I believe understanding people deeply makes me a better HR professional. <span>Empathy and structure</span> are not opposites — they are partners."</div>
+      <div class="s7-sig">
+        <img class="s7-sig-photo" src="assets/kath-profile-pic.jpeg" alt="Katharina">
+        <div>
+          <div class="s7-sig-name">Katharina Feng</div>
+          <div class="s7-sig-title">Admin  Manager · Singapore</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:36px;">
+      <div class="s7-ai-label" style="color:var(--gold);margin-bottom:16px;">How I Work</div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:center;gap:14px;font-size:26px;color:rgba(255,255,255,0.7);"><span class="skill-dot" style="background:var(--gold);flex-shrink:0;"></span>AI for faster, higher-quality output</div>
+        <div style="display:flex;align-items:center;gap:14px;font-size:26px;color:rgba(255,255,255,0.7);"><span class="skill-dot" style="background:var(--gold);flex-shrink:0;"></span>Counselling for deeper people insight</div>
+        <div style="display:flex;align-items:center;gap:14px;font-size:26px;color:rgba(255,255,255,0.7);"><span class="skill-dot" style="background:var(--gold);flex-shrink:0;"></span>Languages to build trust across cultures</div>
+        <div style="display:flex;align-items:center;gap:14px;font-size:26px;color:rgba(255,255,255,0.7);"><span class="skill-dot" style="background:var(--gold);flex-shrink:0;"></span>22 years of earned practical wisdom</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SLIDE 8 — CONTACT ═══ -->
+<section id="s8" data-label="08 Contact" style="position:relative;overflow:hidden;">
+  <div style="position:absolute;left:0;top:0;width:34%;height:100%;z-index:0;overflow:hidden;">
+    <img src="assets/kath-lastpage.jpeg" alt="Katharina Feng" style="width:100%;height:100%;object-fit:cover;object-position:55% center;">
+    <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(255,255,255,0) 30%,var(--white) 100%);"></div>
+  </div>
+  <div style="position:absolute;inset:0;z-index:1;display:flex;padding:80px 120px 80px 38%;gap:80px;">
+  <div class="s8-left">
+    <div class="eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Contact</span>
+    </div>
+    <div class="h2" style="margin-bottom:16px;">Let's build something<br>great together.</div>
+    <p class="s8-body">I'm open to HR leadership, operations management, EA/PA roles, and consulting opportunities — particularly in multicultural, fast-paced environments where people and impact matter.</p>
+    <div class="s8-links">
+      <div class="s8-link">
+        <div class="s8-link-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><div class="s8-link-label">Email</div><div class="s8-link-val">lijun_feng@hotmail.de</div></div>
+      </div>
+      <div class="s8-link">
+        <div class="s8-link-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.23h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.82A16 16 0 0 0 15.18 16.1l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div><div class="s8-link-label">Phone</div><div class="s8-link-val">+65 9179 1944</div></div>
+      </div>
+      <div class="s8-link">
+        <div class="s8-link-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+        <div><div class="s8-link-label">LinkedIn</div><div class="s8-link-val">linkedin.com/in/katharinafeng</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="s8-right">
+    <div class="h2" style="font-size:32px;margin-bottom:8px;">Open to Opportunities</div>
+    <div class="s8-open">Full-time, part-time, and consulting engagements in Singapore and remote.</div>
+    <div class="s8-roles">
+      <div class="s8-role-item">
+        <div class="s8-role-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+        HR Leadership / HRBP
+      </div>
+      <div class="s8-role-item">
+        <div class="s8-role-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        Office Manager
+      </div>
+      <div class="s8-role-item">
+        <div class="s8-role-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg></div>
+        Personal Assistant / Executive Assistant
+      </div>
+      <div class="s8-role-item">
+        <div class="s8-role-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15 15 0 0 1 0 20M2 12h20"/></svg></div>
+        Consulting
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+</deck-stage>
+</body>
+</html>
